@@ -335,9 +335,10 @@ async function startWhatsApp() {
             const remoteJid = msg.key.remoteJid;
             if (remoteJid.endsWith('@g.us')) continue;
 
-            if (CONFIG.VIP_NUMBER && !remoteJid.includes(CONFIG.VIP_NUMBER)) {
+            if (CONFIG.VIP_NUMBER && CONFIG.VIP_NUMBER !== '0' && !remoteJid.includes(CONFIG.VIP_NUMBER)) {
                 continue;
             }
+
 
             const text =
                 msg.message.conversation ||
